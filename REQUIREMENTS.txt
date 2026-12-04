@@ -1,2 +1,2 @@
-epyt-flow>=0.17.0
+epyt-flow>=0.17.5
 datasets>=4.4.1

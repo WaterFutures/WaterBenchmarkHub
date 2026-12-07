@@ -21,13 +21,12 @@ _LABEL_COLUMN = "fault_d7"
 @meta_data("multisource-wdn-anomaly")
 class MultiSourceWDNAnomaly(BenchmarkResource):
     """
-    "Hourly Anomaly Scores and Leak Labels from a Multi-Source Urban Water 
-    Distribution Network Dataset" by Babela, Munk, Munkova (2025).
+    "Hourly Anomaly Scores and Leak Labels from a Multi-Source Urban Water Distribution Network Dataset" by Babela, Munk, Munkova (2025).
 
     The data are hourly time series from an anonymized urban WDN combining 
     SCADA sensor readings, pumping-station energy usage, and environmental 
     conditions. Anomaly scores (0-100) were generated with Elastic ML and 
-    Isolation Forest. The binary label ``fault_d7``marks hours within
+    Isolation Forest. The binary label ``fault_d7`` marks hours within
     +/- 7 days of a real leak event. 
 
     For more information see: https://zenodo.org/records/15096167 and 

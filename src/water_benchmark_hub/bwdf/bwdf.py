@@ -26,15 +26,14 @@ class BWDF(BenchmarkResource):
     dataset released as supplementary material to the publication, and for testing your forecasts
     using the same specifications as the original competition.
 
-    Note:
+    .. note::
+
         This module exposes only the core functionalities of the more extended package `wf4bwdf`.
-        To access additional features and utilities, please install the extended package:
-
-            pip install wf4bwdf
-
+        To access additional features and utilities, please install the extended package: ```pip install wf4bwdf```
         For more details, visit the [wf4bwdf documentation or repository](https://github.com/WaterFutures/wf4bwdf).
 
     Functions:
+
         - :func:`~water_benchmark_hub.bwdf.bwdf.BWDF.load_complete_dataset`
         - :func:`~water_benchmark_hub.bwdf.bwdf.BWDF.load_iteration_dataset`
         - :func:`~water_benchmark_hub.bwdf.bwdf.BWDF.evaluate`
@@ -63,6 +62,7 @@ class BWDF(BenchmarkResource):
             Dictionary containing the complete dataset with the following keys:
 
             **'dma-properties'**: DataFrame with DMA properties and characteristics (DMA name as index):
+
                 - "Short name": string with short name of the DMA (e.g., 'A', 'B', '3', '9')
                 - "Description": string of the original documentation description of the DMAs
                 - "Category": string that is a short description and can be used to tag the dmas. Use this info as a categorical
@@ -77,6 +77,7 @@ class BWDF(BenchmarkResource):
 
             ---
             **'calendar'**: DataFrame with calendar information:
+
                 - 'CEST': bool indicating if daylight savings time is active,
                 - 'Holiday': bool indicating if the day is a holiday or a sunday
                 - 'Dataset week number': int indicating the absolute week number in the dataset, starts from 0 and week 1 starts on the 4th of January 2021
@@ -136,6 +137,7 @@ class BWDF(BenchmarkResource):
             Dictionary containing the complete dataset with the following keys:
 
             **'dma-properties'**: DataFrame with DMA properties and characteristics (DMA name as index):
+
                 - "Short name": string with short name of the DMA (e.g., 'A', 'B', '3', '9')
                 - "Description": string of the original documentation description of the DMAs
                 - "Category": string that is a short description and can be used to tag the dmas. Use this info as a categorical
@@ -150,6 +152,7 @@ class BWDF(BenchmarkResource):
 
             ---
             **'calendar'**: DataFrame with calendar information:
+
                 - 'CEST': bool indicating if daylight savings time is active,
                 - 'Holiday': bool indicating if the day is a holiday or a sunday
                 - 'Dataset week number': int indicating the absolute week number in the dataset, starts from 0 and week 1 starts on the 4th of January 2021

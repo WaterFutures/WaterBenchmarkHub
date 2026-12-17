@@ -145,7 +145,7 @@ class BATADAL(BenchmarkResource):
             X_test = df_test.to_numpy()
 
             # Create ground truth labels
-            hydraulic_time_step = to_seconds(minutes=15)
+            hydraulic_time_step = to_seconds(minutes=60)  # The BATADAL data sets are hourly
             training_data_2_events_time = BATADAL.__parse_attacks_time(TRAINING_DATA_2_START_TIME,
                                                                        TRAINING_DATA_2_ATTACKS_TIME)
             test_data_events_time = BATADAL.__parse_attacks_time(TEST_DATA_START_TIME,
@@ -185,7 +185,7 @@ class BATADAL(BenchmarkResource):
             if return_ground_truth is True:
                 r["train_1"] = (r["train_1"][0], r["train_1"][1], y_train_1)
                 r["train_2"] = (r["train_2"][0], r["train_2"][1], y_train_2_truth)
-                r["test"] = (r["test"][0], y_test_truth)
+                r["test"] = (r["test"], y_test_truth)
 
             if return_features_desc is True:
                 r["features_desc"] = features_desc

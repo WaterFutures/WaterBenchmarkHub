@@ -154,13 +154,13 @@ class BATADAL(BenchmarkResource):
             for event_start, event_end in training_data_2_events_time:
                 t0 = int(event_start / hydraulic_time_step)
                 t1 = int(event_end / hydraulic_time_step)
-                y_train_2_truth[t0:t1] = 1
+                y_train_2_truth[t0:t1 + 1] = 1  # The end hour is part of the attack
 
             y_test_truth = np.zeros(X_test.shape[0])
             for event_start, event_end in test_data_events_time:
                 t0 = int(event_start / hydraulic_time_step)
                 t1 = int(event_end / hydraulic_time_step)
-                y_test_truth[t0:t1] = 1
+                y_test_truth[t0:t1 + 1] = 1
 
             # Create features' descriptions
             features_desc = list(df_train_1.columns)

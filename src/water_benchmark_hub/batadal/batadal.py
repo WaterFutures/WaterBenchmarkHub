@@ -133,10 +133,9 @@ class BATADAL(BenchmarkResource):
             del df_train_1["DATETIME"]
             X_train_1 = df_train_1.to_numpy()
 
+            # -999 marks hours without a label -- they are treated as normal operation
             y_train_2 = df_train_2[" ATT_FLAG"].to_numpy()
-            idx = np.argwhere(y_train_2 == -999)
-            y_train_2[idx] = 0
-            y_train_2 = y_train_2.astype(np.int8)
+            y_train_2 = np.where(y_train_2 == -999, 0, y_train_2).astype(np.int8)
             del df_train_2[" ATT_FLAG"]
             del df_train_2["DATETIME"]
             X_train_2 = df_train_2.to_numpy()

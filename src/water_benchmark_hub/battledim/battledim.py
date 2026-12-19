@@ -309,12 +309,13 @@ class BattLeDIM(BenchmarkResource):
             Benchmark data set.
         """
         # Download data files if necessary
+        # The historical (training) data set is 2018, the evaluation (test) data set is 2019
         if return_test_scenario is True:
-            url_data = "https://zenodo.org/records/4017659/files/2018_SCADA.xlsx?download=1"
-            f_in = "2018_SCADA.xlsx"
-        else:
             url_data = "https://zenodo.org/records/4017659/files/2019_SCADA.xlsx?download=1"
             f_in = "2019_SCADA.xlsx"
+        else:
+            url_data = "https://zenodo.org/records/4017659/files/2018_SCADA.xlsx?download=1"
+            f_in = "2018_SCADA.xlsx"
 
         download_dir = download_dir if download_dir is not None else get_temp_folder()
         download_dir = os.path.join(download_dir, "BattLeDIM")
@@ -348,7 +349,8 @@ class BattLeDIM(BenchmarkResource):
             features_desc = list(df_final.columns)
             features_desc.remove("Timestamp")
 
-            network_config = LTown.load(download_dir, return_scenario=True)
+            network_config = LTown().load(download_dir=download_dir, return_scenario=True,
+                                          verbose=verbose)
             links = network_config.sensor_config.links
 
             X = df_final[features_desc].to_numpy()

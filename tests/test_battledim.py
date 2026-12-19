@@ -2,6 +2,8 @@
 Module provides tests to test the `water_benchmark_hub.battledim.battledim` module.
 """
 from datetime import datetime
+import numpy as np
+import pandas as pd
 from water_benchmark_hub import load
 from water_benchmark_hub.battledim.battledim_data import LEAKS_CONFIG_TEST, START_TIME_TEST
 
@@ -46,3 +48,22 @@ def test_battledim_evaluation_score():
     score = res.compute_evaluation_score([("p227", 3600)], test_scenario=True)
     assert score["true_positives"] == 0 and score["false_positives"] == 1
     assert score["total_savings"] == -500.
+
+
+def test_battledim_load_data():
+    res = load("BattLeDIM")
+
+    # The historical (training) data set covers 2018, the evaluation (test) data set 2019
+    for return_test_scenario, year in [(False, 2018), (True, 2019)]:
+        df = res.load_data(return_test_scenario=return_test_scenario,
+                           download_dir=get_temp_folder(), verbose=False)
+        timestamps = pd.to_datetime(df["Timestamp"])
+        assert timestamps.iloc[0].year == year
+        assert timestamps.iloc[-1].year == year
+
+    # The labels belong to the same year as the data
+    X, y = res.load_data(return_test_scenario=False, download_dir=get_temp_folder(),
+                         return_X_y=True, verbose=False)
+    assert X.shape[0] == y.shape[0]
+    assert y[0] == 0  # The first training leak starts on 8 January 2018
+    assert np.sum(y) > 0

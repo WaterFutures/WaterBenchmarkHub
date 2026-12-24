@@ -1960,7 +1960,30 @@
             "backup_download_urls": [],
             "permalink": "benchmarks/multisource-wdn-anomaly.html"
 
+        },
+        "swat-secure-water-treatment": {
+            "name": "SWaT Dataset: Secure Water Treatment System",
+            "desc": "Sensor and actuator measurements collected from the Secure Water Treatment (SWaT) testbed.",
+            "year": 2025,
+            "tags": [
+                "event detection",
+                "quality",
+                "real world",
+                "pumps"
+            ],
+            "keywords": [
+                "anomaly detection", 
+                "time series", 
+                "urban water",
+                "cyberattack",
+                "realistic"
+            ], 
+            "doi": null,
+            "license": "CC0",
+            "download_url": "https://www.kaggle.com/account/login?titleType=dataset-downloads&showDatasetDownloadSkip=False&messageId=datasetsWelcome&returnUrl=%2Fdatasets%2Fvishala28%2Fswat-dataset-secure-water-treatment-system%2Fversions%2F3%3Fresource%3Ddownload",
+            "external_url": "https://www.kaggle.com/datasets/vishala28/swat-dataset-secure-water-treatment-system",
+            "backup_download_urls": [],
+            "permalink": "benchmarks/swat-secure-water-treatment.html"
         }
-
     }
 }

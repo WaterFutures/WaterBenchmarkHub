@@ -133,10 +133,9 @@ class BATADAL(BenchmarkResource):
             del df_train_1["DATETIME"]
             X_train_1 = df_train_1.to_numpy()
 
+            # -999 marks hours without a label -- they are treated as normal operation
             y_train_2 = df_train_2[" ATT_FLAG"].to_numpy()
-            idx = np.argwhere(y_train_2 == -999)
-            y_train_2[idx] = 0
-            y_train_2 = y_train_2.astype(np.int8)
+            y_train_2 = np.where(y_train_2 == -999, 0, y_train_2).astype(np.int8)
             del df_train_2[" ATT_FLAG"]
             del df_train_2["DATETIME"]
             X_train_2 = df_train_2.to_numpy()
@@ -145,7 +144,7 @@ class BATADAL(BenchmarkResource):
             X_test = df_test.to_numpy()
 
             # Create ground truth labels
-            hydraulic_time_step = to_seconds(minutes=15)
+            hydraulic_time_step = to_seconds(minutes=60)  # The BATADAL data sets are hourly
             training_data_2_events_time = BATADAL.__parse_attacks_time(TRAINING_DATA_2_START_TIME,
                                                                        TRAINING_DATA_2_ATTACKS_TIME)
             test_data_events_time = BATADAL.__parse_attacks_time(TEST_DATA_START_TIME,
@@ -155,13 +154,13 @@ class BATADAL(BenchmarkResource):
             for event_start, event_end in training_data_2_events_time:
                 t0 = int(event_start / hydraulic_time_step)
                 t1 = int(event_end / hydraulic_time_step)
-                y_train_2_truth[t0:t1] = 1
+                y_train_2_truth[t0:t1 + 1] = 1  # The end hour is part of the attack
 
             y_test_truth = np.zeros(X_test.shape[0])
             for event_start, event_end in test_data_events_time:
                 t0 = int(event_start / hydraulic_time_step)
                 t1 = int(event_end / hydraulic_time_step)
-                y_test_truth[t0:t1] = 1
+                y_test_truth[t0:t1 + 1] = 1
 
             # Create features' descriptions
             features_desc = list(df_train_1.columns)
@@ -185,7 +184,7 @@ class BATADAL(BenchmarkResource):
             if return_ground_truth is True:
                 r["train_1"] = (r["train_1"][0], r["train_1"][1], y_train_1)
                 r["train_2"] = (r["train_2"][0], r["train_2"][1], y_train_2_truth)
-                r["test"] = (r["test"][0], y_test_truth)
+                r["test"] = (r["test"], y_test_truth)
 
             if return_features_desc is True:
                 r["features_desc"] = features_desc

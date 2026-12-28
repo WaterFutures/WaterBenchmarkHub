@@ -54,7 +54,7 @@
                 "Pamur"
             ],
             "doi": "10.1007/s11269-020-02597-2",
-            "license": "",
+            "license": null,
             "download_url": "https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-pamapur/pamapur.inp",
             "backup_download_urls": ["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-pamapur/pamapur.inp"],
             "permalink": "benchmarks/network-Pamapur.html"
@@ -1501,7 +1501,7 @@
                 "pareto",
                 "tln"
             ],
-            "license": "",
+            "license": null,
             "download_url": "https://www.exeter.ac.uk/v8media/universityofexeter/emps/research/cws/downloads/data/3-epanet/TLN.inp",            
             "doi": "10.1029/WR013i006p00885",
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/pareto/#a9",
@@ -1521,9 +1521,9 @@
                 "pareto",
                 "trn"
             ],
-            "license": "",
+            "license": null,
             "download_url": "https://www.exeter.ac.uk/v8media/universityofexeter/emps/research/cws/downloads/data/3-epanet/TRN.inp",  
-            "doi": "",
+            "doi": null,
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/pareto/#a8",
             "backup_download_urls": ["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-trn/TRN.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/TRN.inp"],
             "permalink": "benchmarks/network-TRN.html"
@@ -1540,7 +1540,7 @@
                 "pareto"
             ],
             "doi": "10.21203/rs.3.rs-574714/v1",
-            "license": " ",
+            "license": null,
             "download_url": "https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-bak/BAK.inp",   
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/pareto/#a1",
             "backup_download_urls": ["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-bak/BAK.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/BAK.inp"],
@@ -1559,8 +1559,8 @@
                 "exeter",
                 "pareto"
             ],
-            "doi": "",
-            "license": " ",
+            "doi": null,
+            "license": null,
             "download_url": "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/GOY.inp",
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/pareto/",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-goy/GOY.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/GOY.inp"],
@@ -1578,8 +1578,8 @@
                 "pareto",
                 "exeter"
             ],
-            "doi": "",
-            "license": " ",
+            "doi": null,
+            "license": null,
             "download_url": "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/EXN.inp",
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/pareto/",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-exn/EXN.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/EXN.inp"],
@@ -1597,8 +1597,8 @@
             "keywords": [
                 "exeter"
             ],
-            "doi": "",
-            "license": " ",
+            "doi": null,
+            "license": null,
             "download_url": "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/wolf-initial-fig.inp",
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-wcr/wolf-initial-fig.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/wolf-initial-fig.inp"],
@@ -1620,8 +1620,8 @@
                 "exeter",
                 "yorkshire"
             ],
-            "doi": "",
-            "license": " ",
+            "doi": null,
+            "license": null,
             "download_url": "https://filedn.com/lumBFq2P9S74PNoLPWtzxG4/EPyT-Flow/Networks/Richmond_standard.inp",
             "external_url": "https://www.exeter.ac.uk/research/centres/cws/resources/benchmarks/",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-rch/Richmond_standard.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/Richmond_standard.inp"],
@@ -1676,7 +1676,7 @@
                 "Pump Triggers"
             ],
             "doi": "10.1061/(ASCE)0733-9496(2004)130:2(160)",
-            "license": " ",
+            "license": null,
             "download_url": "https://lopez-ibanez.eu/ps_instances",
             "external_url": "https://doi.org/10.1061/(ASCE)0733-9496(2004)130:2(160)",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-van_zyl_2004/van_zyl.inp"],
@@ -1695,7 +1695,7 @@
                 "pareto"
             ],
             "doi": "10.1023/A:1008368330827",
-            "license": " ",
+            "license": null,
             "download_url": "https://www.exeter.ac.uk/v8media/universityofexeter/emps/research/cws/downloads/data/3-epanet/BLA.inp",
             "external_url": "https://uknowledge.uky.edu/wdst_us/6/",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-blacksburg/VA1.inp"],
@@ -1864,7 +1864,7 @@
                 "time series", 
                 "real-world"
             ],
-            "doi": "",
+            "doi": null,
             "license": "CC BY 4.0",
             "download_url": "https://github.com/KIOS-Research/Leakage-Repairs-Dataset",
             "external_url": "https://github.com/KIOS-Research/Leakage-Repairs-Dataset",
@@ -1884,8 +1884,8 @@
                 "Epanet model", 
                 "hydraulics"
             ],
-            "doi": "",
-            "license": "",
+            "doi": null,
+            "license": null,
             "download_url": "https://www.exeter.ac.uk/v8media/universityofexeter/emps//research/cws/downloads/data/3-epanet/PES.inp",
             "external_url": "https://www.researchgate.net/publication/228410795_Water_network_design_by_MINLP",
             "backup_download_urls":["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-pescara/PES.inp", "https://raw.githubusercontent.com/KIOS-Research/EPANET-Benchmarks/refs/heads/master/collect-epanet-inp/PES.inp"],

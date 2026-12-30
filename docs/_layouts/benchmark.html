@@ -6,6 +6,7 @@
   
         <link type="text/css" rel="stylesheet" href="../static/libs/bootstrap.min.css"/>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
         <script type="text/javascript">
             window.MathJax = {
@@ -90,9 +91,10 @@
 
                     <div class="row mt-1">
                         <div class="col">
-                            <i class="bi bi-link"></i>
+                            <i class="ai ai-doi" aria-hidden="true"></i>
                             <i>DOI: </i>
                             <a href="#" class="badge badge-pill badge-primary" id="benchmarkDOI"></a>
+                            <a href="#" class="bi bi-download" id="benchmarkCitationDownload"></a>
                         </div>
                     </div>
                     <div class="row mt-1">
@@ -129,6 +131,31 @@
                 © WaterBenchmarkHub Developers
             </div>
         </footer>
+
+        <dialog id="cite-dialog" class="border-0 p-0 bg-transparent" style="width: min(40rem, calc(100% - 2rem))" aria-labelledby="cite-title">
+            <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0" id="cite-title">Cite this benchmark</h2>
+                <button type="button" class="btn-close" data-cite-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="card-body">
+                <label for="cite-style">Citation style</label>
+                <select id="cite-style" class="custom-select mb-3">
+                    <option value="apa">APA</option>
+                    <option value="ieee">IEEE</option>
+                    <option value="modern-language-association">MLA</option>
+                    <option value="chicago-author-date">Chicago (author-date)</option>
+                    <option value="harvard-cite-them-right">Harvard</option>
+                    <option value="bibtex">BibTeX</option>
+                </select>
+                <pre id="cite-output" class="border rounded bg-light p-3 mb-0 text-wrap text-break" style="white-space: pre-wrap !important; font: inherit; min-height: 5rem" aria-live="polite"></pre>
+            </div>
+            <div class="card-footer d-flex justify-content-end">
+                <button type="button" class="btn btn-secondary mr-2" data-cite-close>Close</button>
+                <button type="button" class="btn btn-primary" id="cite-copy">Copy citation</button>
+            </div>
+            </div>
+        </dialog>
 
         <script>
             var benchmarkID = "{{ page.id }}"
@@ -171,6 +198,60 @@
                 }
                 else {
                     document.getElementById("benchmarkExternalURL").setAttribute("href", benchmark.external_url);
+                }
+
+                if(benchmark.doi == undefined) {
+                    var element = document.getElementById("benchmarkDOI");
+                    element.removeAttribute("href");
+                    element.classList.add("badge-warning");
+                    element.classList.remove("badge-primary");
+                    element.innerText = "Not available";
+
+                    element = document.getElementById("benchmarkCitationDownload");
+                    element.removeAttribute("href");
+                    element.disabled = true;
+                }
+                else {
+                    var element = document.getElementById("benchmarkDOI");
+                    element.setAttribute("href", `https://doi.org/${benchmark.doi}`);
+                    element.innerText = benchmark.doi;
+
+                    // Build dialog for generating citations
+                    document.getElementById("cite-copy").addEventListener('click', async () => {
+                        try {
+                            await navigator.clipboard.writeText(document.getElementById("cite-output").textContent);
+                        } catch (e) {
+                            console.error(`Failed to copy ${e.message}`);
+                        }
+                    });
+
+                    var dialog = document.getElementById('cite-dialog');
+                    dialog.querySelectorAll('[data-cite-close]').forEach(b =>
+                        b.addEventListener('click', () => dialog.close()));
+
+                    async function showCitationDialog() {
+                        var citeOutput = document.getElementById("cite-output");
+                        citeOutput.textContent = "Loading...";
+
+                        const doi = benchmark.doi.trim()
+                            .replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:)/i, '');
+                        var style = document.getElementById("cite-style").value;
+                        const accept = style === 'bibtex'
+                            ? 'application/x-bibtex'
+                            : `text/x-bibliography; style=${style}`;
+                        const res = await fetch(`https://doi.org/${encodeURI(doi)}`, {
+                            headers: { Accept: accept }
+                        });
+                        if (!res.ok) console.error(`HTTP ${res.status}`);
+                        citeOutput.textContent = (await res.text()).trim();
+                    } 
+
+                    document.getElementById("cite-style").addEventListener('change', showCitationDialog);
+                    showCitationDialog();
+
+                    document.getElementById("benchmarkCitationDownload").addEventListener("click", () => {
+                        document.getElementById('cite-dialog').showModal();
+                    });
                 }
             });
         </script>

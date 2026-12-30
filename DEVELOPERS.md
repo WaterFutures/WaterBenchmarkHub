@@ -27,9 +27,9 @@ Code must work with all current Python versions from 3.10 to 3.15. Also, code mu
 
 ## Building the documentation
 
-1. Install all REQUIREMENTS listed in [requirements.txt](docs/requirements.txt) by running:
+1. Install all REQUIREMENTS listed in [requirements.txt](readthedocs/requirements.txt) by running:
 ```
-pip install -r docs/requirements.txt
+pip install -r readthedocs/requirements.txt
 ```
 2. Install the WaterBenchmarkHub by running:
 ```

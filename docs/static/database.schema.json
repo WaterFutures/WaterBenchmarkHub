@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WaterBenchmarkHub database",
+  "type": "object",
+  "required": ["tags", "resources"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "tags": {
+      "type": "object",
+      "required": ["tasks_types", "networks", "other"],
+      "additionalProperties": false,
+      "properties": {
+        "tasks_types": { "$ref": "#/$defs/stringList" },
+        "networks": { "$ref": "#/$defs/stringList" },
+        "other": { "$ref": "#/$defs/stringList" }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[^A-Z\\s]+$" },
+      "additionalProperties": { "$ref": "#/$defs/resource" }
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "url": { "type": "string", "pattern": "^https?://\\S+$" },
+    "resource": {
+      "type": "object",
+      "required": ["name", "desc", "year", "tags", "keywords", "permalink"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "desc": { "type": "string", "minLength": 1 },
+        "year": {
+          "oneOf": [
+            { "type": "integer", "minimum": 1900, "maximum": 2100 },
+            { "type": "string", "pattern": "^\\d{4} - \\d{4}$" }
+          ]
+        },
+        "tags": { "$ref": "#/$defs/stringList" },
+        "keywords": { "$ref": "#/$defs/stringList" },
+        "permalink": { "type": "string", "pattern": "^benchmarks/[^\\s/]+\\.html$" },
+        "doi": { "type": ["string", "null"], "pattern": "^10\\.\\d{4,9}/\\S+$" },
+        "license": { "type": ["string", "null"] },
+        "download_url": { "$ref": "#/$defs/url" },
+        "backup_download_urls": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/url" },
+          "uniqueItems": true
+        },
+        "external_url": { "$ref": "#/$defs/url" }
+      }
+    }
+  }
+}

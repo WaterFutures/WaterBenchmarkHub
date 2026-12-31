@@ -1,4 +1,5 @@
 {
+    "$schema": "./database.schema.json",
     "tags": {
         "tasks_types": [
             "leakage detection",

@@ -2,6 +2,7 @@
     "$schema": "./database.schema.json",
     "tags": {
         "tasks_types": [
+            "network",
             "leakage detection",
             "leakage localization",
             "sensor placement",
@@ -52,12 +53,11 @@
                 "network"
             ],
             "keywords": [
-                "Pamur"
+                "Pamapur"
             ],
             "doi": "10.1007/s11269-020-02597-2",
             "license": null,
             "download_url": "https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-pamapur/pamapur.inp",
-            "backup_download_urls": ["https://raw.githubusercontent.com/WaterFutures/WaterBenchmarkHub/refs/heads/main/docs/static/benchmarks/network-pamapur/pamapur.inp"],
             "permalink": "benchmarks/network-Pamapur.html"
         },
         "clstateestimate": {
@@ -119,7 +119,7 @@
         "leaktestbed": {
             "name": "LeakTestbed",
             "desc": "Dataset of Leak Simulations in Experimental Testbed Water Distribution System",
-            "year": "2022",
+            "year": 2022,
             "tags": [
                 "leakage detection",
                 "leakage localization",
@@ -138,7 +138,7 @@
         "leakg3pd": {
             "name": "LeakG3PD",
             "desc": "LeakG3PD: A Python Generator and Simulated Water Distribution System Dataset",
-            "year": "2024",
+            "year": 2024,
             "tags": [
                 "leakage detection",
                 "leakage localization",
@@ -980,7 +980,6 @@
                 "large",
                 "tanks",
                 "pumps",
-                "valves",
                 "valves"
             ],
             "keywords": [
@@ -1045,7 +1044,6 @@
                 "medium",
                 "tanks",
                 "pumps",
-                "valves",
                 "valves"
             ],
             "keywords": [
@@ -1532,7 +1530,7 @@
         "network-bak": {
             "name": "BakRyan Network",
             "desc": "A system designed to test new algorithms for network design.",
-            "year": "2001",
+            "year": 2001,
             "tags": [
                 "small"
             ],
@@ -1550,7 +1548,7 @@
         "network-goy": {
             "name": "GoYang Network",
             "desc": "A network designed for researching network system design using non-linear programming.",
-            "year": "1994",
+            "year": 1994,
             "tags": [
                 "pumps",
                 "tanks",
@@ -1570,7 +1568,7 @@
         "network-exn": {
             "name": "EXNET",
             "desc": "A benchmark system for optimization models.",
-            "year": "2004",
+            "year": 2004,
             "tags": [
                 "valves",
                 "large"
@@ -1589,7 +1587,7 @@
         "network-wcr": {
             "name": "Wolf-Cordera Ranch Model",
             "desc": "A model created to optimize water system design.",
-            "year": "2005",
+            "year": 2005,
             "tags": [
                 "valves",
                 "pumps",
@@ -1608,7 +1606,7 @@
         "network-rch": {
             "name": "Richmond Standard",
             "desc": "Description of the Richmond water distribution system.",
-            "year": "2001",
+            "year": 2001,
             "tags": [
                 "real world",
                 "valves",
@@ -1631,7 +1629,7 @@
         "ditec": {
             "name": "DiTEC-WDN",
             "desc": "DiTEC-WDN: A Large-Scale Dataset of Hydraulic Scenarios across Multiple Water Distribution Networks",
-            "year": "2025",
+            "year": 2025,
             "tags": [
                 "demand patterns"
             ],
@@ -1659,7 +1657,7 @@
                 "Exnet",
                 "Large"
             ],
-            "doi": "https://doi.org/10.48550/arXiv.2503.17167",
+            "doi": "10.48550/arXiv.2503.17167",
             "license": "CC BY 4.0",
             "external_url": "https://ditec-project.github.io/DiTEC_WDN_dataset/",
             "permalink": "benchmarks/DiTEC.html"
@@ -1670,7 +1668,6 @@
             "year": 2004,
             "tags": [
                 "pump scheduling",
-                "pump triggers",
                 "pumps"
             ],
             "keywords": [
@@ -1925,7 +1922,6 @@
             ],
             "keywords": [
                 "GraphLeak",
-                "leakage detection",
                 "leakage detection",
                 "Epanet model",
                 "realistic",

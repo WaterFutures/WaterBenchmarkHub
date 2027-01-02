@@ -6,6 +6,42 @@
     background-color: #0d6efd;
 }
 
+/* Full-height sidebar, only when it is shown next to the content */
+@media (min-width: 992px) {
+    .sidebar {
+        min-height: 100vh;
+    }
+}
+
+/* Shrink images (e.g. network plots) to the available width, never enlarge them */
+#main-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Let wide tables and formulas scroll on their own instead of widening the whole page */
+@media (max-width: 991.98px) {
+    #main-content table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    /* "!important" is needed because MathJax sets an inline min-width */
+    #main-content mjx-container[display="true"] {
+        min-width: 0 !important;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+}
+
+/* Images that are scaled down on large screens use the full width on phones */
+@media (max-width: 575.98px) {
+    #main-content img[width$="%"] {
+        width: 100%;
+    }
+}
+
 body {
     padding-bottom: 60px;
 }

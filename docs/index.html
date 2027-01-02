@@ -4,14 +4,10 @@
       <meta http-equiv="content-type" content="text/html;charset=UTF8">
       <link rel="icon" type="image/x-icon" href="static/favicon.ico">
 
-      <link type="text/css" rel="stylesheet" href="static/libs/bootstrap.min.css"/>
-      <link type="text/css" rel="stylesheet" href="static/libs/bootstrap-vue.min.css"/>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   
-      <script src="static/libs/polyfill.min.js"></script>
-      <script src="static/libs/vue.min.js"></script>
-      <script src="static/libs/bootstrap-vue.min.js"></script>
-      <script src="static/libs/bootstrap-vue-icons.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/vue@3.5.49/dist/vue.global.prod.js" integrity="sha384-6sJBhwRQTkaFUtYZ+fvESD+ThKGvR2vcwPVrHR6ekiTCGku64+CJ31hgEeXdSKix" crossorigin="anonymous"></script>
 
       <script src="static/js/controller.js"></script>
       <script src="static/js/database.js"></script>
@@ -25,131 +21,115 @@
       <div id="app">
 
         <div>
-          <b-navbar toggleable="lg" type="dark" variant="primary">
-            <b-navbar-brand>
-              <img src="static/favicon.ico" alt="" width="30" height="30"></a>
-              WaterBenchmarkHub
-            </b-navbar-brand>
-        
-            <b-collapse is-nav>
-              <b-navbar-nav>
-                <b-nav-item
-                  active
-                  href="#">
-                  <span>
-                    <i class="bi bi-database-fill"></i>
-                    Benchmarks
-                  </span>
-                </b-nav-item>
-                <b-nav-item
-                  active
-                  href="https://waterbenchmarkhub.readthedocs.io/en/latest/">
-                  <span>  
-                    <i class="bi bi-book-half"></i>
-                    Documentation
-                  </span>
-                </b-nav-item>
-                <b-nav-item
-                  active
-                  href="https://github.com/WaterFutures/WaterBenchmarkHub">
-                  <span>
-                    <i class="bi bi-github"></i>
-                    BenchmarkHub on GitHub
-                  </span>
-                </b-nav-item>
+          <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+              <div class="navbar-brand">
+                <img src="static/favicon.ico" alt="" width="30" height="30">
+                WaterBenchmarkHub
+              </div>
 
-                <b-nav-item
-                  active
-                  href="asce-ewri-tc.html">
-                  <span>
-                    <i class="bi bi-people"></i>
-                    ASCE EWRI Task committee
-                  </span>
-                </b-nav-item>
-              </b-navbar-nav>
-        
-              <b-navbar-nav class="ml-auto">
-                <div>
-                  <b-form-input
-                    class="sm mr-sm-2"
+              <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                  <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                      <i class="bi bi-database-fill"></i>
+                      Benchmarks
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" href="https://waterbenchmarkhub.readthedocs.io/en/latest/">
+                      <i class="bi bi-book-half"></i>
+                      Documentation
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" href="https://github.com/WaterFutures/WaterBenchmarkHub">
+                      <i class="bi bi-github"></i>
+                      BenchmarkHub on GitHub
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" href="asce-ewri-tc.html">
+                      <i class="bi bi-people"></i>
+                      ASCE EWRI Task committee
+                    </a>
+                  </li>
+                </ul>
+
+                <div class="d-flex">
+                  <input
+                    type="text"
+                    class="form-control me-2"
                     autocomplete="off"
                     v-model="searchText"
                     list="search-field"
                     id="searchBox"
                     placeholder="Search for benchmarks"
+                    aria-label="Search for benchmarks"
                     v-on:keyup.enter="onClickSearch">
-                  </b-form-input>
-                  <b-form-datalist id="search-field" :options="queryPredictions" v-if="searchText.length >= 3">
-                  </b-form-datalist>
+                  <datalist id="search-field" v-if="searchText.length >= 3">
+                    <option v-for="keyword in queryPredictions" :key="keyword" :value="keyword"></option>
+                  </datalist>
+                  <button type="button" class="btn btn-secondary btn-sm" @click="onClickSearch">
+                    Search
+                  </button>
                 </div>
-                <b-button size="sm" class="my-2 my-sm-0" @click="onClickSearch">
-                  Search
-                </b-button>
-              </b-navbar-nav>
-            </b-collapse>
-          </b-navbar>
+              </div>
+            </div>
+          </nav>
         </div>
 
-        <b-container fluid class="mt-1">
-          <b-row>
-            <b-col class="background-layer-light min-vh-100">
-              <div class="row ml-1">
+        <div class="container-fluid mt-1">
+          <div class="row">
+            <div class="col background-layer-light min-vh-100">
+              <div class="d-flex flex-wrap ms-1">
                 <span>
-                  <i class="bi-list-task"></i>
-                  <b>Tasks & Types:</b>
+                  <i class="bi-list-task"></i> <b>Tasks & Types:</b>
                 </span>
               </div>
-              <div class="row ml-1">
-                <div v-for="tag in allTagsTasks">
-                  <div class="col px-md-1">
-                    <b-badge
-                      href="#"
-                      v-bind:variant="activeTags.includes(tag) ? 'primary' : 'secondary'"
-                      @click="onClickOnTag(tag)">{{tag}}
-                    </b-badge>
-                  </div>
+              <div class="d-flex flex-wrap ms-1">
+                <div v-for="tag in allTagsTasks" :key="tag" class="px-1">
+                  <a
+                    href="#"
+                    class="badge text-decoration-none"
+                    v-bind:class="activeTags.includes(tag) ? 'text-bg-primary' : 'text-bg-secondary'"
+                    @click.prevent="onClickOnTag(tag)">{{tag}}</a>
                 </div>
               </div>
 
               <br>
-              <div class="row ml-1">
+              <div class="d-flex flex-wrap ms-1">
                 <span>
-                  <i class="bi-bounding-box-circles"></i>
-                  <b>Networks:</b>
+                  <i class="bi-bounding-box-circles"></i> <b>Networks:</b>
                 </span>
               </div>
-              <div class="row ml-1">
-                <div v-for="tag in allTagsNetworks">
-                  <div class="col px-md-1">
-                    <b-badge
-                      href="#"
-                      v-bind:variant="activeTags.includes(tag) ? 'primary' : 'secondary'"
-                      @click="onClickOnTag(tag)">{{tag}}
-                    </b-badge>
-                  </div>
+              <div class="d-flex flex-wrap ms-1">
+                <div v-for="tag in allTagsNetworks" :key="tag" class="px-1">
+                  <a
+                    href="#"
+                    class="badge text-decoration-none"
+                    v-bind:class="activeTags.includes(tag) ? 'text-bg-primary' : 'text-bg-secondary'"
+                    @click.prevent="onClickOnTag(tag)">{{tag}}</a>
                 </div>
               </div>
 
               <br>
-              <div class="row ml-1">
+              <div class="d-flex flex-wrap ms-1">
                 <span>
-                  <i class="bi-three-dots"></i>
-                  <b>Other:</b>
+                  <i class="bi-three-dots"></i> <b>Other:</b>
                 </span>
               </div>
-              <div class="row ml-1">
-                <div v-for="tag in allTagsOther">
-                  <div class="col px-md-1">
-                    <b-badge
-                      href="#"
-                      v-bind:variant="activeTags.includes(tag) ? 'primary' : 'secondary'"
-                      @click="onClickOnTag(tag)">{{tag}}
-                    </b-badge>
-                  </div>
+              <div class="d-flex flex-wrap ms-1">
+                <div v-for="tag in allTagsOther" :key="tag" class="px-1">
+                  <a
+                    href="#"
+                    class="badge text-decoration-none"
+                    v-bind:class="activeTags.includes(tag) ? 'text-bg-primary' : 'text-bg-secondary'"
+                    @click.prevent="onClickOnTag(tag)">{{tag}}</a>
                 </div>
               </div>
-            </b-col>
-            <b-col cols="8">
+            </div>
+            <div class="col-8">
               <searchterm
                 class="mb-1"
                 v-for="searchText in allSearchTexts"
@@ -161,31 +141,30 @@
 
               <div class="overflow-auto" id="main-content">
                 <template v-if="benchmarks.length != 0">
-                  <b-list-group id="list-group-benchmarks">
+                  <div class="list-group" id="list-group-benchmarks">
                     <benchmark
                       v-for="benchmark in slicedBenchmarks"
                       :key="benchmark.id"
                       v-bind:benchmark="benchmark">
                     </benchmark>       
-                  </b-list-group> 
+                  </div> 
   
                   <p align="center"><i>{{benchmarks.length}} benchmark resources found.</i></p>
 
-                  <b-pagination
-                    :per-page="perPage"
-                    :total-rows="totalNumBenchmarks" 
-                    v-model="currentPage"
-                    aria-controls="list-group-benchmarks"
-                    align="center"/>
+                  <pagination
+                    v-model:current-page="currentPage"
+                    :num-pages="numPages"
+                    controls="list-group-benchmarks">
+                  </pagination>
                 </template>
                 <template v-if="benchmarks.length == 0">
                   <p align="center"><i>Nothing found.</i></p>
                 </template>
               </div>
               <br>
-            </b-col>
-          </b-row>
-        </b-container>
+            </div>
+          </div>
+        </div>
       </div>
 
       <footer class="text-center text-white background-layer fixed-bottom">

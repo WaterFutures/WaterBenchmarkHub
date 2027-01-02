@@ -143,7 +143,7 @@ class LeakDB(BenchmarkResource):
 
         # Evaluate predictions -- over all time steps of all scenarios
         f1 = f1_score(y_true.flatten(), y_pred.flatten())
-        tpr = true_positive_rate(y_true.flatten(), y_pred.flatten())
+        tpr = true_positive_rate(y_pred.flatten(), y_true.flatten())
         tnr = true_negative_rate(y_pred.flatten(), y_true.flatten())
 
         # Early detection score

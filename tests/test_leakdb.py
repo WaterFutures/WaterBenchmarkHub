@@ -105,6 +105,19 @@ def test_leakdb_evaluation_score():
     assert abs(score["true_negative_rate"] - 0.9995836598746082) < 1e-10
     assert abs(score["early_detection_score"] - 0.8511361425430957) < 1e-10
 
+    # Detector that flags every leak, but starts 100 time steps too early -- all leak time
+    # steps are alarms, so the true positive rate is 1 despite the false alarms
+    y_early = [np.maximum(y, np.concatenate((y[100:], np.zeros(100)))) for y in y_true]
+    score = res.compute_evaluation_score(scenarios_id, True, y_early)
+    assert score["true_positive_rate"] == 1.
+    assert score["true_negative_rate"] < 1.
+
+    # No alarm at all
+    score = res.compute_evaluation_score(scenarios_id, True,
+                                         [np.zeros(n_time_steps) for _ in scenarios_id])
+    assert score["true_positive_rate"] == 0.
+    assert score["true_negative_rate"] == 1.
+
     # Alarms only in the first 10 time steps of each leak
     score = res.compute_evaluation_score(scenarios_id, True, y_burst)
     assert abs(score["f1_score"] - 0.00628823929299796) < 1e-10

@@ -258,7 +258,7 @@ def true_positive_rate(y_pred: np.ndarray, y: np.ndarray) -> float:
         raise ValueError("'y_pred' must be a 1d array")
     if len(y.shape) != 1:
         raise ValueError("'y' must be a 1d array")
-    if set(np.unique(y_pred)) != set([0, 1]):
+    if not set(np.unique(y_pred)).issubset({0, 1}):
         raise ValueError("Labels must be either '0' or '1'")
 
     tp = np.sum((y == 1) & (y_pred == 1))
@@ -295,7 +295,7 @@ def true_negative_rate(y_pred: np.ndarray, y: np.ndarray) -> float:
         raise ValueError("'y_pred' must be a 1d array")
     if len(y.shape) > 1:
         raise ValueError("'y' must be a 1d array")
-    if set(np.unique(y_pred)) != set([0, 1]):
+    if not set(np.unique(y_pred)).issubset({0, 1}):
         raise ValueError("Labels must be either '0' or '1'")
 
     tn = np.sum((y == 0) & (y_pred == 0))
@@ -328,7 +328,7 @@ def precision_score(y_pred: np.ndarray, y: np.ndarray) -> float:
                         f"but not of '{type(y)}'")
     if y_pred.shape != y.shape:
         raise ValueError(f"Shape mismatch: {y_pred.shape} vs. {y.shape}")
-    if set(np.unique(y_pred)) != set([0, 1]):
+    if not set(np.unique(y_pred)).issubset({0, 1}):
         raise ValueError("Labels must be either '0' or '1'")
 
     tp = np.sum([np.all((y[i] == 1) & (y_pred[i] == 1)) for i in range(len(y))])
@@ -394,7 +394,7 @@ def f1_score(y_pred: np.ndarray, y: np.ndarray) -> float:
         raise ValueError("'y_pred' must be a 1d array")
     if len(y.shape) != 1:
         raise ValueError("'y' must be a 1d array")
-    if set(np.unique(y_pred)) != set([0, 1]):
+    if not set(np.unique(y_pred)).issubset({0, 1}):
         raise ValueError("Labels must be either '0' or '1'")
 
     tp = np.sum((y == 1) & (y_pred == 1))
